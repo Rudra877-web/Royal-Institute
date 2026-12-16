@@ -62,9 +62,9 @@ export interface ProfileReview {
 export const SIR_PROFILE = {
   name: PARIKH_CONTACT.name,
   credentials: PARIKH_CONTACT.credentials,
-  tagline: 'Founder & Mentor, Royal Academic — Since 2000',
+  tagline: 'Founder & Mentor, Royal Academy — Since 2000',
   photo: '/assets/pic.Ch/Sir/Parikh Sir.png',
-  photoAlt: 'Parikh Sir (M.Sc., B.Ed.) — Founder & Mentor at Royal Academic, Ahmedabad',
+  photoAlt: 'Parikh Sir (M.Sc., B.Ed.) — Founder & Mentor at Royal Academy, Ahmedabad',
 
   aboutIntro:
     'With over 26+ years of dedicated classroom teaching in Chandkheda & Motera, Parikh Sir transforms Science and Mathematics from intimidating textbooks into crystal-clear intuition through personal mentorship, daily practice discipline, and individual doubt attention.',
@@ -123,7 +123,7 @@ export const SIR_PROFILE = {
     {
       id: 'founding-2000',
       period: '2000',
-      title: 'Founded Royal Academic',
+      title: 'Founded Royal Academy',
       subtitle: 'Beginning of a 26+ Year Academic Legacy',
       description:
         'Started mentoring students in North Ahmedabad with a mission to pair concept-first lectures with genuine 1-on-1 teacher accountability.',

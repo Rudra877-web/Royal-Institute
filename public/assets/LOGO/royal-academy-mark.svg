@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 80 90" fill="none">
+  <!-- Upper-Left Blue Geometric Frame + Counter -->
+  <path
+    fill="#2B2F8F"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M16 10 H63 L27 46 V55 H16 V10 Z M26.5 20 V36 L43 20 H26.5 Z"
+  />
+  <!-- Center Diagonal Red Slash -->
+  <path
+    fill="#E0262F"
+    d="M27 56 L65 18 V30 L27 68 V56 Z"
+  />
+  <!-- Lower-Center Blue Curved Leg -->
+  <path
+    fill="#2B2F8F"
+    d="M44 58 L53 49 C60 60 63 73 64 88 H52 C51 74 48 65 44 58 Z"
+  />
+  <!-- Right Red Pillar & Inner Curved Spur -->
+  <path
+    fill="#E0262F"
+    d="M72 10 H83 V88 H71 C69 72 64 59 56 47 L64 39 C68 45 71 51 72 56 V10 Z"
+  />
+</svg>

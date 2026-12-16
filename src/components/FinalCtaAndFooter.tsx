@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Phone, MessageCircle, Sparkles, MapPin, ArrowUp } from 'lucide-react';
 import { AdmissionForm } from './AdmissionForm';
+import { RoyalAcademyLogo } from './RoyalAcademyLogo';
 import {
   BRANCH_LOCATIONS,
   PARIKH_CONTACT,
@@ -157,18 +158,11 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-xl bg-white p-1">
-                  <img
-                    src="/assets/LOGO/logo_transparent.png"
-                    alt="Royal Academic Logo"
-                    className="h-full w-full object-contain"
-                    loading="lazy"
-                  />
-                </div>
+              <div className="flex items-center gap-4">
+                <RoyalAcademyLogo size="lg" variant="mark" />
                 <div>
-                  <div className="font-serif-display text-xl font-bold text-white">
-                    ROYAL ACADEMIC
+                  <div className="font-serif-display text-2xl font-bold text-white tracking-wide">
+                    ROYAL ACADEMY
                   </div>
                   <div className="text-[11px] uppercase tracking-[0.2em] text-[#D6B46A]">
                     Parikh Sir • Since 2000
@@ -271,7 +265,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
           </div>
 
           <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-            <p>© 2000–2026 Royal Academic • Parikh Sir. All rights reserved.</p>
+            <p>© 2000–2026 Royal Academy • Parikh Sir. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <span>Chandkheda &amp; Motera, Ahmedabad, Gujarat</span>
               <button
@@ -290,7 +284,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
             aria-hidden="true"
             className="mt-8 pt-4 border-t border-white/6 text-center font-serif-display text-[clamp(2rem,7.5vw,5.8rem)] font-bold tracking-[0.12em] leading-none bg-gradient-to-b from-white/[0.12] via-[#D4AF37]/[0.08] to-transparent bg-clip-text text-transparent select-none"
           >
-            ROYAL ACADEMIC
+            ROYAL ACADEMY
           </div>
         </div>
       </footer>

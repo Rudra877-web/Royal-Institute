@@ -11,7 +11,8 @@
     --text-primary: #101B35;
     --text-body: #202633;
     --text-muted: rgba(32, 38, 51, 0.72);
-    --accent-royal: #244B91;
+    --accent-royal: #2B2F8F;
+    --accent-crimson: #E0262F;
     --accent-gold: #C49A45;
     --accent-gold-bright: #D6B46A;
     --border-subtle: rgba(16, 27, 53, 0.11);
@@ -29,6 +30,7 @@
     --text-body: #E4E7F0;
     --text-muted: rgba(228, 231, 240, 0.72);
     --accent-royal: #5D89DB;
+    --accent-crimson: #E0262F;
     --accent-gold: #D6B46A;
     --accent-gold-bright: #E6C77E;
     --border-subtle: rgba(255, 255, 255, 0.11);

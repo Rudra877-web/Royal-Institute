@@ -105,8 +105,8 @@ export function AdmissionForm({
     const cleanPhone = mobile.replace(/\D/g, '');
     const headerLine =
       mode === 'demo'
-        ? 'Hello Parikh Sir, I would like to book 2 Free Demo Classes at Royal Academic!'
-        : 'Hello Parikh Sir, I am submitting an Admission Enquiry for Royal Academic!';
+        ? 'Hello Parikh Sir, I would like to book 2 Free Demo Classes at Royal Academy!'
+        : 'Hello Parikh Sir, I am submitting an Admission Enquiry for Royal Academy!';
 
     const lines = [
       headerLine,

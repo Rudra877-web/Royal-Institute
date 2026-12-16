@@ -162,9 +162,9 @@ export function HeroSection({
               transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
               className="inline-flex items-center gap-2.5 rounded-full border border-[#D6B46A]/45 bg-white/[0.05] px-4 py-1.5 backdrop-blur-md"
             >
-              <span className="h-2 w-2 rounded-full bg-[#D6B46A] animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[#E0262F] animate-pulse" />
               <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-[#D6B46A]">
-                Royal Academic • Parikh Sir • Since 2000
+                Royal Academy • Parikh Sir • Since 2000
               </span>
             </motion.div>
 
@@ -381,7 +381,7 @@ export function HeroSection({
                   <div className="aspect-[4/4.3] w-full overflow-hidden">
                     <img
                       src="/assets/pic.Ch/Sir/Parikh Sir.png"
-                      alt="Parikh Sir — Founder & Senior Teacher at Royal Academic, Ahmedabad"
+                      alt="Parikh Sir — Founder & Senior Teacher at Royal Academy, Ahmedabad"
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.045]"
                       fetchPriority="high"
                     />

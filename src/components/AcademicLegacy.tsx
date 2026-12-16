@@ -66,7 +66,7 @@ const EXPERIENCE_TIMELINE = [
   {
     num: '01',
     year: '2000',
-    title: 'Foundation of Royal Academic',
+    title: 'Foundation of Royal Academy',
     description:
       'Parikh Sir (M.Sc., B.Ed.) began mentoring Ahmedabad families with conceptual clarity, patience, and exam-first discipline.',
   },
@@ -230,7 +230,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
                 </h3>
 
                 <p className="text-sm leading-relaxed text-white/78">
-                  Instead of rote memorization, Royal Academic builds deep intuition across
+                  Instead of rote memorization, Royal Academy builds deep intuition across
                   Chemistry, Mathematics &amp; Science—pairing structured Daily Practice Problems
                   (DPP), 15-year question banks, and Sunday OMR testing.
                 </p>
@@ -358,7 +358,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
               <div className="relative h-56 sm:h-60 overflow-hidden bg-[#0A1226]">
                 <img
                   src="/assets/pic.Ch/Results/2026/1.jpeg"
-                  alt="Royal Academic Verified 2026 Board, NEET and JEE Toppers Result Sheet"
+                  alt="Royal Academy Verified 2026 Board, NEET and JEE Toppers Result Sheet"
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
@@ -529,7 +529,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-[#292A2E]/70 dark:text-white/60 max-w-sm">
-              Click any milestone marker to trace Royal Academic’s verified journey.
+              Click any milestone marker to trace Royal Academy’s verified journey.
             </p>
           </div>
 

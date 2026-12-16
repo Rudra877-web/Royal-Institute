@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles } from 'lucide-react';
 import { AdmissionForm } from './AdmissionForm';
+import { RoyalAcademyLogo } from './RoyalAcademyLogo';
 import { PARIKH_CONTACT } from '../data/instituteData';
 
 interface AdmissionModalProps {
@@ -64,10 +65,15 @@ export function AdmissionModal({
             </button>
 
             <div className="mb-5 pr-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6B46A]/20 border border-[#D6B46A]/50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#101B35] dark:text-[#D6B46A]">
-                <Sparkles className="w-3.5 h-3.5 text-[#9E7827] dark:text-[#D6B46A]" />
-                <span>{mode === 'demo' ? '2 Free Demo Classes' : 'Admissions Open 2026–27'}</span>
-              </span>
+              <div className="flex items-center gap-3 mb-2">
+                <RoyalAcademyLogo size="sm" variant="mark" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6B46A]/20 border border-[#D6B46A]/50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#101B35] dark:text-[#D6B46A]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#9E7827] dark:text-[#D6B46A]" />
+                  <span>
+                    {mode === 'demo' ? 'Royal Academy • 2 Free Demo Classes' : 'Royal Academy Admissions'}
+                  </span>
+                </span>
+              </div>
               <h3
                 id="admission-modal-title"
                 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#101B35] dark:text-white mt-2.5"

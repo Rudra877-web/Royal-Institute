@@ -29,6 +29,7 @@ import {
   useResponsiveMotion,
 } from '../motion/variants';
 import { SpotlightCard } from './SpotlightCard';
+import { RoyalAcademyLogo } from './RoyalAcademyLogo';
 
 interface SirProfileModalProps {
   isOpen: boolean;
@@ -359,10 +360,13 @@ export function SirProfileModal({
             >
               {/* 1. Header */}
               <header id="sp-header" className="pr-10">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5D77A]">
-                  <GraduationCap className="w-3.5 h-3.5" />
-                  <span>Educator Profile</span>
-                </span>
+                <div className="flex items-center gap-3">
+                  <RoyalAcademyLogo size="sm" variant="mark" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5D77A]">
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    <span>Royal Academy • Educator Profile</span>
+                  </span>
+                </div>
                 <h2
                   id="sir-profile-title"
                   className="mt-3 font-serif-display text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-[#FAF9F6] leading-[1.08]"

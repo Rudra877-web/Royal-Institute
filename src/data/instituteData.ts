@@ -51,7 +51,7 @@ export interface FaqItem {
   answer: string;
 }
 
-const ROYAL_BRAND_NAME = 'Royal Academic';
+const ROYAL_BRAND_NAME = 'Royal Academy';
 
 export const PARIKH_CONTACT = {
   name: 'Parikh Sir',
@@ -344,7 +344,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
     title: 'Shared Meals & Mentor Moments',
-    subtitle: 'Students enjoying lunch together during the Royal Academic picnic',
+    subtitle: 'Students enjoying lunch together during the Royal Academy picnic',
     src: '/assets/picnic/2.jpeg',
     aspect: 'landscape',
   },
@@ -406,7 +406,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'picnic-9',
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
-    title: 'Team Spirit — Royal Academic Outing',
+    title: 'Team Spirit — Royal Academy Outing',
     subtitle: 'Building confidence and friendships across batches',
     src: '/assets/picnic/9.jpeg',
     aspect: 'landscape',
@@ -481,7 +481,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-standards',
     question: 'Which standards, streams, and subjects are taught under Parikh Sir?',
     answer:
-      'Parikh Sir personally leads two focused programs at Royal Academic: (1) Science Stream for Std. 11th & 12th with integrated NEET, JEE, GUJCET, and Board examination preparation; and (2) Foundation for Std. 6th to 10th covering Mathematics and Science.',
+      'Parikh Sir personally leads two focused programs at Royal Academy: (1) Science Stream for Std. 11th & 12th with integrated NEET, JEE, GUJCET, and Board examination preparation; and (2) Foundation for Std. 6th to 10th covering Mathematics and Science.',
   },
   {
     id: 'faq-mediums',
@@ -515,9 +515,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-branches',
-    question: 'Where are Parikh Sir’s Royal Academic centers located?',
+    question: 'Where are Parikh Sir’s Royal Academy centers located?',
     answer:
-      'Royal Academic operates modern, air-conditioned classrooms at two convenient locations in Ahmedabad: Orange Mall, Chandkheda (210–212, 2nd Floor H.O. & 319–320, 3rd Floor) and Urja Complex, Motera (FF-14, Stadium Road).',
+      'Royal Academy operates modern, air-conditioned classrooms at two convenient locations in Ahmedabad: Orange Mall, Chandkheda (210–212, 2nd Floor H.O. & 319–320, 3rd Floor) and Urja Complex, Motera (FF-14, Stadium Road).',
   },
   {
     id: 'faq-admission',
