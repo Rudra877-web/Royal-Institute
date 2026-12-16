@@ -1,20 +1,3 @@
-export interface FacultyMember {
-  id: string;
-  name: string;
-  credentials?: string;
-  role: string;
-  since: string;
-  experienceBadge: string;
-  quote: string;
-  bio: string;
-  phoneDisplay: string;
-  phoneRaw: string;
-  whatsappRaw: string;
-  photo: string;
-  isFounder?: boolean;
-  highlights: string[];
-}
-
 export interface Program {
   id: 'science' | 'foundation';
   badge: string;
@@ -68,6 +51,8 @@ export interface FaqItem {
   answer: string;
 }
 
+const ROYAL_BRAND_NAME = 'Royal Academic';
+
 export const PARIKH_CONTACT = {
   name: 'Parikh Sir',
   credentials: 'M.Sc., B.Ed.',
@@ -83,70 +68,18 @@ export const PARIKH_CONTACT = {
 
 export const WHATSAPP_MESSAGES = {
   general:
-    'Hello Parikh Sir, I would like to inquire about admissions at Royal Institute.',
+    `Hello Parikh Sir, I would like to inquire about admissions at ${ROYAL_BRAND_NAME}.`,
   demo:
-    'Hello Parikh Sir, I would like to book 2 Free Demo Classes at Royal Institute.',
+    `Hello Parikh Sir, I would like to book 2 Free Demo Classes at ${ROYAL_BRAND_NAME}.`,
   science:
-    'Hello Parikh Sir, I am interested in Std. 11th–12th Science Stream (NEET / JEE / GUJCET / Board) admissions at Royal Institute.',
+    `Hello Parikh Sir, I am interested in Std. 11th–12th Science Stream (NEET / JEE / GUJCET / Board) admissions at ${ROYAL_BRAND_NAME}.`,
   foundation:
-    'Hello Parikh Sir, I am interested in Std. 6th–10th Foundation (Maths & Science) admissions at Royal Institute.',
+    `Hello Parikh Sir, I am interested in Std. 6th–10th Foundation (Maths & Science) admissions at ${ROYAL_BRAND_NAME}.`,
 };
 
 export function buildWhatsAppUrl(phoneRaw: string, message: string): string {
   return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(message)}`;
 }
-
-export const FACULTY_MEMBERS: FacultyMember[] = [
-  {
-    id: 'parikh-sir',
-    name: 'Parikh Sir',
-    credentials: 'M.Sc., B.Ed.',
-    role: 'Founder & Senior Educator • All Subjects (Science Stream & Foundation)',
-    since: 'Since 2000',
-    experienceBadge: '26+ Years Experience',
-    quote: 'Experience That Inspires, Knowledge That Empowers!',
-    bio: 'Teaching in Chandkheda & Motera since 2000, Parikh Sir has built Royal Institute on conceptual clarity, disciplined daily practice, and personal mentorship. Leading Std. 11th–12th Science (NEET, JEE, GUJCET & Board) alongside Std. 6th–10th Foundation (Maths & Science), he empowers every student to replace exam fear with deep understanding.',
-    phoneDisplay: '98986 67790',
-    phoneRaw: '+919898667790',
-    whatsappRaw: '919898667790',
-    photo: '/assets/pic.Ch/Sir/Parikh Sir.png',
-    isFounder: true,
-    highlights: [
-      'Founder since 2000 (26+ Years)',
-      '11th–12th Science (NEET • JEE • GUJCET • Board)',
-      '6th–10th Foundation (Maths & Science)',
-      'English & Gujarati Medium',
-    ],
-  },
-  {
-    id: 'parth-sir',
-    name: 'Parth Sir',
-    role: 'Senior Science & Competitive Faculty',
-    since: 'Since 2016',
-    experienceBadge: '1,000+ Students Guided',
-    quote: 'Concept Clarity Builds Top Rankers!',
-    bio: 'Mentoring students since 2016 across Science Stream (Std. 11th–12th with NEET, JEE, GUJCET & Board preparation) and Foundation (Std. 6th–10th Maths & Science) with relatable examples, structured numericals, and dedicated 1-on-1 doubt solving.',
-    phoneDisplay: '97235 57271',
-    phoneRaw: '+919723557271',
-    whatsappRaw: '919723557271',
-    photo: '/assets/pic.Ch/Sir/Parth sir.png',
-    highlights: ['Since 2016', '1,000+ Students Guided', '11th–12th & Foundation'],
-  },
-  {
-    id: 'darshan-sir',
-    name: 'Darshan Sir',
-    role: 'Science & Foundation Faculty',
-    since: 'Since 2021',
-    experienceBadge: 'Concept Mastery & DPP',
-    quote: 'Strong Fundamentals, Confident Minds!',
-    bio: 'Guiding students since 2021 with modern problem-solving methods, Daily Practice Problem (DPP) drills, and individualized doubt attention across Science Stream (Std. 11th–12th) and Foundation (Std. 6th–10th Maths & Science).',
-    phoneDisplay: '87330 42493',
-    phoneRaw: '+918733042493',
-    whatsappRaw: '918733042493',
-    photo: '/assets/pic.Ch/Sir/Darshan Sir.png',
-    highlights: ['Since 2021', 'DPP & Numericals', '1-on-1 Doubt Desk'],
-  },
-];
 
 export const ACADEMIC_PROGRAMS: Program[] = [
   {
@@ -156,7 +89,7 @@ export const ACADEMIC_PROGRAMS: Program[] = [
     standards: 'Standards 11th & 12th Science',
     subtitle: 'NEET • JEE • GUJCET & Board Examination Preparation',
     description:
-      'Complete, concept-first preparation for Gujarat Board (GSEB) & CBSE Science alongside integrated competitive coaching for NEET, JEE Mains, and GUJCET led directly by Parikh Sir, Parth Sir, and Darshan Sir.',
+      'Complete, concept-first preparation for Gujarat Board (GSEB) & CBSE Science alongside integrated competitive coaching for NEET, JEE Mains, and GUJCET personally taught and mentored by Parikh Sir (M.Sc., B.Ed.).',
     mediums: ['English Medium', 'Gujarati Medium'],
     exams: ['NEET', 'JEE Mains', 'GUJCET', 'GSEB & CBSE Board'],
     features: [
@@ -219,9 +152,9 @@ export const WHY_PARIKH_PILLARS = [
   {
     num: '05',
     title: 'Personal Doubt Solving',
-    metric: '1-on-1 Desk',
+    metric: '1-on-1 with Parikh Sir',
     detail:
-      'Direct doubt resolution with Parikh Sir, Parth Sir, and Darshan Sir so no conceptual gap ever carries forward.',
+      'Direct personal doubt resolution with Parikh Sir so no conceptual gap ever carries forward.',
   },
   {
     num: '06',
@@ -276,8 +209,8 @@ export const METHODOLOGY_STEPS = [
     title: 'Improve with Mentorship',
     tagline: '1-on-1 doubts & parent partnership',
     description:
-      'Dedicated doubt desks with Parikh Sir, Parth Sir, and Darshan Sir close weak spots quickly, while parents receive transparent WhatsApp progress updates.',
-    deliverables: ['Personal 1-on-1 doubt sessions', 'Direct parent WhatsApp updates'],
+      'Dedicated personal doubt sessions with Parikh Sir close weak spots quickly, while parents receive transparent WhatsApp progress updates.',
+    deliverables: ['Personal 1-on-1 doubt sessions with Parikh Sir', 'Direct parent WhatsApp updates'],
   },
 ];
 
@@ -401,7 +334,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'picnic-1',
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
-    title: 'Faculty & Students Group Tour',
+    title: 'Parikh Sir & Students Group Tour',
     subtitle: 'Memorable outdoor excursion strengthening teacher-student bonds',
     src: '/assets/picnic/1.jpeg',
     aspect: 'wide',
@@ -411,7 +344,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
     title: 'Shared Meals & Mentor Moments',
-    subtitle: 'Students enjoying lunch together during the Royal Institute picnic',
+    subtitle: 'Students enjoying lunch together during the Royal Academic picnic',
     src: '/assets/picnic/2.jpeg',
     aspect: 'landscape',
   },
@@ -420,7 +353,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
     title: 'Waterpark Excursion — Batch Celebration',
-    subtitle: 'Refreshing post-exam day out with faculty and classmates',
+    subtitle: 'Refreshing post-exam day out with Parikh Sir and classmates',
     src: '/assets/picnic/3.jpeg',
     aspect: 'landscape',
   },
@@ -447,7 +380,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
     title: 'Outdoor Fun — Royal Picnic Highlight',
-    subtitle: 'Students recharging with friends and mentors',
+    subtitle: 'Students recharging with friends and Parikh Sir',
     src: '/assets/picnic/6.jpeg',
     aspect: 'landscape',
   },
@@ -473,7 +406,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'picnic-9',
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
-    title: 'Team Spirit — Royal Institute Outing',
+    title: 'Team Spirit — Royal Academic Outing',
     subtitle: 'Building confidence and friendships across batches',
     src: '/assets/picnic/9.jpeg',
     aspect: 'landscape',
@@ -491,8 +424,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'picnic-11',
     category: 'picnic',
     badge: 'Annual Picnic & Tour',
-    title: 'Happy Moments — Faculty & Students',
-    subtitle: 'Mentors and students sharing laughter during the tour',
+    title: 'Happy Moments — Parikh Sir & Students',
+    subtitle: 'Parikh Sir and students sharing laughter during the tour',
     src: '/assets/picnic/11.jpeg',
     aspect: 'landscape',
   },
@@ -548,7 +481,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-standards',
     question: 'Which standards, streams, and subjects are taught under Parikh Sir?',
     answer:
-      'Parikh Sir leads two focused programs at Royal Institute: (1) Science Stream for Std. 11th & 12th with integrated NEET, JEE, GUJCET, and Board examination preparation alongside senior faculty Parth Sir and Darshan Sir; and (2) Foundation for Std. 6th to 10th covering Mathematics and Science.',
+      'Parikh Sir personally leads two focused programs at Royal Academic: (1) Science Stream for Std. 11th & 12th with integrated NEET, JEE, GUJCET, and Board examination preparation; and (2) Foundation for Std. 6th to 10th covering Mathematics and Science.',
   },
   {
     id: 'faq-mediums',
@@ -575,10 +508,16 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Every lecture is followed by topic-wise DPP practice sheets. Every Sunday (8:00 AM – 12:00 PM), students take Board-pattern and OMR tests with thorough paper evaluation. Attendance alerts and test marks are shared directly with parents on WhatsApp.',
   },
   {
-    id: 'faq-branches',
-    question: 'Where are Parikh Sir’s Royal Institute centers located?',
+    id: 'faq-demoloc',
+    question: 'Do you cover doubt solving for both campuses?',
     answer:
-      'We operate modern, air-conditioned classrooms at two convenient locations in Ahmedabad: Orange Mall, Chandkheda (210–212, 2nd Floor H.O. & 319–320, 3rd Floor) and Urja Complex, Motera (FF-14, Stadium Road).',
+      'Yes. Parikh Sir conducts structured classes and 1-on-1 doubt solving sessions personally across both Chandkheda and Motera centers.',
+  },
+  {
+    id: 'faq-branches',
+    question: 'Where are Parikh Sir’s Royal Academic centers located?',
+    answer:
+      'Royal Academic operates modern, air-conditioned classrooms at two convenient locations in Ahmedabad: Orange Mall, Chandkheda (210–212, 2nd Floor H.O. & 319–320, 3rd Floor) and Urja Complex, Motera (FF-14, Stadium Road).',
   },
   {
     id: 'faq-admission',

@@ -71,7 +71,7 @@ export function SplashIntro() {
                 transition={{ duration: 0.45, delay: 0.08, ease: EASE_EDITORIAL }}
                 className="font-serif-display text-3xl sm:text-4xl font-semibold tracking-wide text-[#FAF9F6]"
               >
-                ROYAL INSTITUTE
+                ROYAL ACADEMIC
               </motion.div>
             </div>
 

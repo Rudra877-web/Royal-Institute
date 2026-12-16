@@ -22,7 +22,7 @@ import { FloatingActions } from './components/FloatingActions';
 const preloadSirProfileModal = () => import('./components/SirProfileModal');
 const LazySirProfileModal = lazy(preloadSirProfileModal);
 
-function RoyalInstituteApp() {
+function RoyalAcademicApp() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'demo' | 'admission'>('demo');
   const [modalStream, setModalStream] = useState<'science' | 'foundation' | ''>('');
@@ -190,7 +190,7 @@ function RoyalInstituteApp() {
 export function App() {
   return (
     <ThemeProvider>
-      <RoyalInstituteApp />
+      <RoyalAcademicApp />
     </ThemeProvider>
   );
 }

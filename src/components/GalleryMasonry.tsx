@@ -46,7 +46,7 @@ export function GalleryMasonry({ onOpenLightbox }: GalleryMasonryProps) {
           >
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#D6B46A] mb-3">
               <Camera className="w-4 h-4" />
-              <span>Life at Royal Institute</span>
+              <span>Life at Royal Academic</span>
             </span>
             <h2 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#FAF9F6]">
               Beyond Textbooks: Cricket, Tours &amp; Celebrations

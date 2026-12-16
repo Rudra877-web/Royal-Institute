@@ -15,7 +15,7 @@ const VERIFIED_SCHOOLS = [
 
 export function TrustTestimonials() {
   const feedbackMessage =
-    'Hello Parikh Sir, I would like to share my experience / testimonial as a parent or student of Royal Institute: ';
+    'Hello Parikh Sir, I would like to share my experience / testimonial as a parent or student of Royal Academic: ';
 
   return (
     <section className="theme-surface relative py-20 sm:py-24 bg-[#F7F4EC] dark:bg-[#091124] text-[#202633] dark:text-[#E4E7F0] border-t border-[#101B35]/10 dark:border-white/10">
@@ -79,7 +79,7 @@ export function TrustTestimonials() {
               </h3>
               <p className="mt-3 text-sm text-white/80 leading-relaxed">
                 Verified parent and alumni testimonials are published directly after confirmation.
-                Are you a Royal Institute parent, student, or alumnus from 2000–2026? Share your
+                Are you a Royal Academic parent, student, or alumnus from 2000–2026? Share your
                 authentic experience directly with Parikh Sir.
               </p>
 
@@ -87,7 +87,7 @@ export function TrustTestimonials() {
                 <div className="font-semibold text-[#D6B46A]">Our Verification Standard</div>
                 <p>
                   Every published result card, mark, and parent note on this platform reflects
-                  real classroom outcomes from Royal Institute batches.
+                  real classroom outcomes from Royal Academic batches.
                 </p>
               </div>
 

@@ -37,7 +37,7 @@ export function BranchLocations() {
 
           <p className="max-w-md text-sm sm:text-base text-[#202633]/80 dark:text-white/75 leading-relaxed">
             Air-conditioned classrooms structured for small-batch focus and direct personal
-            mentorship with Parikh Sir’s academic team.
+            mentorship with Parikh Sir.
           </p>
         </motion.div>
 

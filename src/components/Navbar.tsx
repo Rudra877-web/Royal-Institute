@@ -99,22 +99,22 @@ export function Navbar({ onBookDemo }: NavbarProps) {
               handleNavClick('#home');
             }}
             className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0"
-            aria-label="Royal Institute Home"
+            aria-label="Royal Academic Home"
           >
             <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#D6B46A]/45 transition-transform duration-300 group-hover:scale-105">
               <img
                 src="/assets/LOGO/logo_transparent.png"
-                alt="Royal Institute Logo"
+                alt="Royal Academic Logo"
                 className="h-full w-full object-contain"
               />
             </div>
             <div className="flex flex-col min-w-0 overflow-hidden">
               <span
-                className={`font-serif-display text-sm sm:text-lg font-bold tracking-wide leading-tight truncate ${
+                className={`font-serif-display text-sm sm:text-[17px] font-bold tracking-wide leading-tight truncate ${
                   isOverNavyHero || isDark ? 'text-[#FAF9F6]' : 'text-[#101B35]'
                 }`}
               >
-                ROYAL INSTITUTE
+                ROYAL ACADEMIC
               </span>
               <span
                 className={`text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.2em] font-semibold truncate ${
@@ -235,12 +235,12 @@ export function Navbar({ onBookDemo }: NavbarProps) {
                     <div className="h-10 w-10 rounded-xl bg-white p-1 ring-1 ring-[#D6B46A]/45">
                       <img
                         src="/assets/LOGO/logo_transparent.png"
-                        alt="Royal Institute"
+                        alt="Royal Academic"
                         className="h-full w-full object-contain"
                       />
                     </div>
                     <div>
-                      <div className="font-serif-display font-bold text-base">ROYAL INSTITUTE</div>
+                      <div className="font-serif-display font-bold text-base tracking-wide">ROYAL ACADEMIC</div>
                       <div className="text-[11px] text-[#244B91] dark:text-[#D6B46A] tracking-wider uppercase font-semibold">
                         Parikh Sir • Since 2000
                       </div>

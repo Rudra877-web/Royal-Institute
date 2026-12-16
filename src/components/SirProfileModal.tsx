@@ -66,7 +66,7 @@ function ProfileCountUp({
       return;
     }
     const start = performance.now();
-    const duration = 760;
+    const duration = 520;
     let raf = 0;
     const step = (now: number) => {
       const p = Math.min((now - start) / duration, 1);
@@ -545,24 +545,21 @@ export function SirProfileModal({
                     );
                   })}
                 </div>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={SIR_PROFILE.teachingMethod[activeMethodIdx].step}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                    className="rounded-2xl border border-[#D4AF37]/30 bg-white/[0.04] p-4 sm:p-5"
-                  >
-                    <div className="text-sm font-semibold text-[#F5D77A]">
-                      {SIR_PROFILE.teachingMethod[activeMethodIdx].step} —{' '}
-                      {SIR_PROFILE.teachingMethod[activeMethodIdx].title}
-                    </div>
-                    <p className="mt-1.5 text-xs sm:text-sm text-white/80">
-                      {SIR_PROFILE.teachingMethod[activeMethodIdx].detail}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+                <motion.div
+                  key={SIR_PROFILE.teachingMethod[activeMethodIdx].step}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+                  className="rounded-2xl border border-[#D4AF37]/30 bg-white/[0.04] p-4 sm:p-5"
+                >
+                  <div className="text-sm font-semibold text-[#F5D77A]">
+                    {SIR_PROFILE.teachingMethod[activeMethodIdx].step} —{' '}
+                    {SIR_PROFILE.teachingMethod[activeMethodIdx].title}
+                  </div>
+                  <p className="mt-1.5 text-xs sm:text-sm text-white/80">
+                    {SIR_PROFILE.teachingMethod[activeMethodIdx].detail}
+                  </p>
+                </motion.div>
               </section>
 
               {/* 7. Achievements / Results (Draggable Horizontal Carousel) */}
@@ -650,29 +647,26 @@ export function SirProfileModal({
                   </div>
                 </div>
 
-                <AnimatePresence mode="wait">
-                  <motion.blockquote
-                    key={SIR_PROFILE.reviews[activeReviewIdx].id}
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
-                    transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                    className="rounded-2xl border border-[#D4AF37]/30 bg-white/[0.04] p-5"
-                  >
-                    <Quote className="w-5 h-5 text-[#D4AF37] mb-2" />
-                    <p className="text-sm italic text-white/90 leading-relaxed">
-                      {SIR_PROFILE.reviews[activeReviewIdx].quote}
-                    </p>
-                    <footer className="mt-3 pt-3 border-t border-white/10 text-xs">
-                      <div className="font-semibold text-[#F5D77A]">
-                        {SIR_PROFILE.reviews[activeReviewIdx].author}
-                      </div>
-                      <div className="text-white/60">
-                        {SIR_PROFILE.reviews[activeReviewIdx].relation}
-                      </div>
-                    </footer>
-                  </motion.blockquote>
-                </AnimatePresence>
+                <motion.blockquote
+                  key={SIR_PROFILE.reviews[activeReviewIdx].id}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                  className="rounded-2xl border border-[#D4AF37]/30 bg-white/[0.04] p-5"
+                >
+                  <Quote className="w-5 h-5 text-[#D4AF37] mb-2" />
+                  <p className="text-sm italic text-white/90 leading-relaxed">
+                    {SIR_PROFILE.reviews[activeReviewIdx].quote}
+                  </p>
+                  <footer className="mt-3 pt-3 border-t border-white/10 text-xs">
+                    <div className="font-semibold text-[#F5D77A]">
+                      {SIR_PROFILE.reviews[activeReviewIdx].author}
+                    </div>
+                    <div className="text-white/60">
+                      {SIR_PROFILE.reviews[activeReviewIdx].relation}
+                    </div>
+                  </footer>
+                </motion.blockquote>
               </section>
 
               {/* 9. Branches */}

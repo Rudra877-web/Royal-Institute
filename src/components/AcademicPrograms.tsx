@@ -145,7 +145,7 @@ export function AcademicPrograms({ onSelectProgramDemo }: AcademicProgramsProps)
                               </div>
                               <p>
                                 {isScience
-                                  ? 'Synchronized Board + Entrance curriculum covering Chemistry & Science stream fundamentals, regular Sunday OMR tests (8 AM – 12 PM), 15-year question banks, and 1-on-1 doubt sessions with Parikh Sir, Parth Sir, and Darshan Sir.'
+                                  ? 'Synchronized Board + Entrance curriculum covering Chemistry & Science stream fundamentals, regular Sunday OMR tests (8 AM – 12 PM), 15-year question banks, and 1-on-1 doubt sessions personally with Parikh Sir.'
                                   : 'Step-by-step school syllabus mastery in Mathematics and Science (GSEB & CBSE), neat board answer-writing practice for Std. 9th & 10th, and direct WhatsApp test updates for parents.'}
                               </p>
                             </div>

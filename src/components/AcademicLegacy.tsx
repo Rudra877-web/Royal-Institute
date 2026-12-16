@@ -9,9 +9,11 @@ import {
   BookOpen,
   Clock,
   Sparkles,
+  ShieldCheck,
+  Target,
 } from 'lucide-react';
 import {
-  FACULTY_MEMBERS,
+  PARIKH_CONTACT,
   WHATSAPP_MESSAGES,
   buildWhatsAppUrl,
 } from '../data/instituteData';
@@ -64,23 +66,23 @@ const EXPERIENCE_TIMELINE = [
   {
     num: '01',
     year: '2000',
-    title: 'Foundation of Royal Institute',
+    title: 'Foundation of Royal Academic',
     description:
       'Parikh Sir (M.Sc., B.Ed.) began mentoring Ahmedabad families with conceptual clarity, patience, and exam-first discipline.',
   },
   {
     num: '02',
     year: '2016',
-    title: 'Science & Competitive Expansion',
+    title: 'Integrated Entrance & Board Wing',
     description:
-      'Parth Sir joined the senior wing, expanding NEET, JEE, GUJCET & Std. 11th–12th Science coaching with 1,000+ students guided.',
+      'Structured integrated preparation for NEET, JEE Mains, GUJCET & Std. 11th–12th Science alongside GSEB & CBSE curriculum alignment.',
   },
   {
     num: '03',
     year: '2021',
-    title: 'DPP & Doubt Mentorship System',
+    title: 'Daily DPP & Personal Doubt Desk',
     description:
-      'Darshan Sir strengthened Daily Practice Problems (DPP), structured numericals, and dedicated 1-on-1 doubt desks.',
+      'Strengthened Daily Practice Problems (DPP), structured numerical drills, and dedicated 1-on-1 doubt resolution directly with Parikh Sir.',
   },
   {
     num: '04',
@@ -92,7 +94,6 @@ const EXPERIENCE_TIMELINE = [
 ];
 
 export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
-  const mentors = FACULTY_MEMBERS.slice(1); // Parth Sir & Darshan Sir (Hero already features Parikh Sir)
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const [activeMilestone, setActiveMilestone] = useState(0);
 
@@ -171,9 +172,9 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
               sub: 'Unbroken academic teaching since 2000',
             },
             {
-              value: <CountUpNumber target={1000} suffix="+" />,
-              label: 'Students Guided',
-              sub: 'Across Science & Foundation wings',
+              value: <CountUpNumber target={4} />,
+              label: 'Exam Pathways',
+              sub: 'NEET • JEE • GUJCET • Board',
             },
             {
               value: (
@@ -209,7 +210,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
           ))}
         </div>
 
-        {/* C. Bento Grid Layout (Zero Repeated Parikh Sir Photo — Science SVGs, Toppers Sheet & Wing Faculty) */}
+        {/* C. Bento Grid Layout (Zero Repeated Parikh Sir Photo — Science SVGs, Toppers Sheet & Academic Pillars) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Bento 1 (7 Cols): Interactive SVG Science Lab + Teaching Philosophy + Verified Timings */}
           <SpotlightCard
@@ -229,7 +230,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
                 </h3>
 
                 <p className="text-sm leading-relaxed text-white/78">
-                  Instead of rote memorization, Royal Institute builds deep intuition across
+                  Instead of rote memorization, Royal Academic builds deep intuition across
                   Chemistry, Mathematics &amp; Science—pairing structured Daily Practice Problems
                   (DPP), 15-year question banks, and Sunday OMR testing.
                 </p>
@@ -357,7 +358,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
               <div className="relative h-56 sm:h-60 overflow-hidden bg-[#0A1226]">
                 <img
                   src="/assets/pic.Ch/Results/2026/1.jpeg"
-                  alt="Royal Institute Verified 2026 Board, NEET and JEE Toppers Result Sheet"
+                  alt="Royal Academic Verified 2026 Board, NEET and JEE Toppers Result Sheet"
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
@@ -431,61 +432,86 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
             </div>
           </SpotlightCard>
 
-          {/* Bento 4 & 5 (4 Cols each): Parth Sir & Darshan Sir Faculty Bento Cards */}
-          {mentors.map((mentor, idx) => (
-            <SpotlightCard
-              key={mentor.id}
-              delay={0.18 + idx * 0.06}
-              className="lg:col-span-4 rounded-[24px] bg-white/95 dark:bg-[#111E3D]/90 border border-[#101B35]/10 dark:border-white/12 p-6 sm:p-7"
-            >
-              <div className="flex flex-col justify-between h-full gap-5">
-                <div className="flex items-start gap-4">
-                  <div className="h-18 w-18 rounded-2xl overflow-hidden shrink-0 border border-[#D4AF37]/45 bg-[#101B35] shadow-md">
-                    <img
-                      src={mentor.photo}
-                      alt={`${mentor.name} — ${mentor.role}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-[#9E7827] dark:text-[#F5D77A]">
-                      {mentor.since}
-                    </span>
-                    <h3 className="font-serif-display text-xl font-semibold text-[#101B35] dark:text-white">
-                      {mentor.name}
-                    </h3>
-                    <p className="text-xs font-medium text-[#244B91] dark:text-sky-300 mt-0.5">
-                      {mentor.role}
-                    </p>
-                  </div>
+          {/* Bento 4 (4 Cols): Direct Mentorship Under Parikh Sir */}
+          <SpotlightCard
+            delay={0.18}
+            className="lg:col-span-4 rounded-[24px] bg-white/95 dark:bg-[#111E3D]/90 border border-[#101B35]/10 dark:border-white/12 p-6 sm:p-7"
+          >
+            <div className="flex flex-col justify-between h-full">
+              <div>
+                <div className="h-10 w-10 rounded-xl bg-[#D4AF37]/18 border border-[#D4AF37]/40 flex items-center justify-center text-[#9E7827] dark:text-[#F5D77A] mb-4">
+                  <ShieldCheck className="w-5 h-5" />
                 </div>
-
-                <p className="text-xs sm:text-sm text-[#292A2E]/80 dark:text-white/75 leading-relaxed">
-                  {mentor.bio}
+                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-[#9E7827] dark:text-[#F5D77A]">
+                  Personal Mentorship • Since 2000
+                </span>
+                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#101B35] dark:text-white mt-1">
+                  1-on-1 Doubt Resolution
+                </h3>
+                <p className="mt-2.5 text-sm text-[#292A2E]/80 dark:text-white/75 leading-relaxed">
+                  Every batch is guided personally by Parikh Sir ({PARIKH_CONTACT.credentials}), so
+                  individual doubts in Chemistry, Science &amp; Mathematics are cleared directly.
                 </p>
-
-                <div className="pt-4 border-t border-[#101B35]/10 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
-                  <a
-                    href={`tel:${mentor.phoneRaw}`}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#101B35] dark:text-white/90 hover:text-[#244B91] dark:hover:text-[#F5D77A] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>{mentor.phoneDisplay}</span>
-                  </a>
-                  <a
-                    href={buildWhatsAppUrl(mentor.whatsappRaw, WHATSAPP_MESSAGES.general)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600/12 dark:bg-emerald-500/20 px-3 py-1.5 font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
               </div>
-            </SpotlightCard>
-          ))}
+
+              <div className="mt-6 pt-4 border-t border-[#101B35]/10 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
+                <a
+                  href={PARIKH_CONTACT.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#101B35] dark:text-white/90 hover:text-[#244B91] dark:hover:text-[#F5D77A] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <span>{PARIKH_CONTACT.phoneDisplay}</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl(PARIKH_CONTACT.whatsappRaw, WHATSAPP_MESSAGES.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600/12 dark:bg-emerald-500/20 px-3 py-1.5 font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/20 transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* Bento 5 (4 Cols): Sunday OMR Testing & Board Mastery */}
+          <SpotlightCard
+            delay={0.24}
+            className="lg:col-span-4 rounded-[24px] bg-white/95 dark:bg-[#111E3D]/90 border border-[#101B35]/10 dark:border-white/12 p-6 sm:p-7"
+          >
+            <div className="flex flex-col justify-between h-full">
+              <div>
+                <div className="h-10 w-10 rounded-xl bg-[#244B91]/12 dark:bg-[#5D89DB]/15 border border-[#244B91]/25 dark:border-[#5D89DB]/35 flex items-center justify-center text-[#244B91] dark:text-[#5D89DB] mb-4">
+                  <Target className="w-5 h-5" />
+                </div>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-[#244B91] dark:text-sky-300">
+                  Every Sunday • 8 AM – 12 PM
+                </span>
+                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#101B35] dark:text-white mt-1">
+                  Weekly OMR &amp; Board Tests
+                </h3>
+                <p className="mt-2.5 text-sm text-[#292A2E]/80 dark:text-white/75 leading-relaxed">
+                  Regular GSEB &amp; CBSE Board writing practice paired with NEET, JEE &amp; GUJCET
+                  OMR simulations and 15-year question bank drills.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#101B35]/10 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium text-[#292A2E]/75 dark:text-white/70">
+                  Chandkheda &amp; Motera
+                </span>
+                <button
+                  type="button"
+                  onClick={onBookDemo}
+                  className="inline-flex items-center gap-1 font-bold text-[#244B91] dark:text-[#F5D77A] hover:underline cursor-pointer"
+                >
+                  <span>Book Demo</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </SpotlightCard>
         </div>
 
         {/* D. Scroll-Drawn SVG Path Experience Timeline (2000 → 2026) */}
@@ -503,7 +529,7 @@ export function AcademicLegacy({ onBookDemo }: AcademicLegacyProps) {
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-[#292A2E]/70 dark:text-white/60 max-w-sm">
-              Click any milestone marker to trace Royal Institute’s verified journey.
+              Click any milestone marker to trace Royal Academic’s verified journey.
             </p>
           </div>
 

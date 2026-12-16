@@ -161,14 +161,14 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
                 <div className="h-11 w-11 rounded-xl bg-white p-1">
                   <img
                     src="/assets/LOGO/logo_transparent.png"
-                    alt="Royal Institute Logo"
+                    alt="Royal Academic Logo"
                     className="h-full w-full object-contain"
                     loading="lazy"
                   />
                 </div>
                 <div>
                   <div className="font-serif-display text-xl font-bold text-white">
-                    ROYAL INSTITUTE
+                    ROYAL ACADEMIC
                   </div>
                   <div className="text-[11px] uppercase tracking-[0.2em] text-[#D6B46A]">
                     Parikh Sir • Since 2000
@@ -271,7 +271,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
           </div>
 
           <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-            <p>© 2000–2026 Royal Institute • Parikh Sir. All rights reserved.</p>
+            <p>© 2000–2026 Royal Academic • Parikh Sir. All rights reserved.</p>
             <div className="flex items-center gap-4">
               <span>Chandkheda &amp; Motera, Ahmedabad, Gujarat</span>
               <button
@@ -290,7 +290,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
             aria-hidden="true"
             className="mt-8 pt-4 border-t border-white/6 text-center font-serif-display text-[clamp(2rem,7.5vw,5.8rem)] font-bold tracking-[0.12em] leading-none bg-gradient-to-b from-white/[0.12] via-[#D4AF37]/[0.08] to-transparent bg-clip-text text-transparent select-none"
           >
-            ROYAL INSTITUTE
+            ROYAL ACADEMIC
           </div>
         </div>
       </footer>
