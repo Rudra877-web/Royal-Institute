@@ -1,28 +1,58 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
-    --color-navy: #101B35;
-    --color-royal: #244B91;
-    --color-gold: #D6B46A;
-    --color-ivory: #FAF9F6;
-    --color-charcoal: #202633;
+    --bg-primary: #FAF9F6;
+    --bg-secondary: #F2EFE7;
+    --bg-card: #FFFFFF;
+    --bg-card-muted: #F7F5EF;
+    --text-primary: #101B35;
+    --text-body: #202633;
+    --text-muted: rgba(32, 38, 51, 0.72);
+    --accent-royal: #244B91;
+    --accent-gold: #C49A45;
+    --accent-gold-bright: #D6B46A;
+    --border-subtle: rgba(16, 27, 53, 0.11);
+    --border-gold: rgba(214, 180, 106, 0.45);
+    --shadow-card: 0 18px 48px rgba(16, 27, 53, 0.07);
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-primary: #091124;
+    --bg-secondary: #0D1730;
+    --bg-card: #121F3D;
+    --bg-card-muted: #16264B;
+    --text-primary: #FAF9F6;
+    --text-body: #E4E7F0;
+    --text-muted: rgba(228, 231, 240, 0.72);
+    --accent-royal: #5D89DB;
+    --accent-gold: #D6B46A;
+    --accent-gold-bright: #E6C77E;
+    --border-subtle: rgba(255, 255, 255, 0.11);
+    --border-gold: rgba(214, 180, 106, 0.4);
+    --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.42);
+    color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #FAF9F6;
-    color: #202633;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
     overflow-x: hidden;
   }
 
   body {
-    background-color: #FAF9F6;
-    color: #202633;
+    background-color: var(--bg-primary);
+    color: var(--text-body);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   h1, h2, h3, .font-serif-display {
@@ -30,31 +60,94 @@
   }
 }
 
-/* Editorial hairlines & custom scrollbar */
+/* Smooth theme crossfade for semantic surfaces */
+.theme-surface {
+  transition: background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Editorial hairlines & theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 27, 53, 0.22);
+  background: rgba(36, 75, 145, 0.28);
   border-radius: 999px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(214, 180, 106, 0.32);
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(36, 75, 145, 0.45);
+  background: rgba(214, 180, 106, 0.6);
 }
 
-/* Custom subtle gold shimmer line */
-.gold-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(214, 180, 106, 0.75), transparent);
+/* Subtle CSS ambient background texture */
+.bg-editorial-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 27, 53, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 27, 53, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-/* Focus outline for accessibility */
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(214, 180, 106, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 180, 106, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Slow ambient light drift (GPU transform only, paused on reduced-motion) */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 18s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-drift,
+  .marquee-track {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :focus-visible {
   outline: 2px solid #D6B46A;
   outline-offset: 2px;
