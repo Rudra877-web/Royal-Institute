@@ -13,7 +13,7 @@
       content="Parikh Sir Royal Institute, best tuition in Chandkheda, best tuition in Motera, 11th 12th science coaching Chandkheda, 6th to 10th foundation maths science Ahmedabad, NEET JEE GUJCET coaching Chandkheda, Royal Institute Orange Mall, Royal Institute Urja Complex"
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#101B35" />
+    <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
     <meta name="geo.region" content="IN-GJ" />
     <meta name="geo.placename" content="Chandkheda &amp; Motera, Ahmedabad" />
     <meta name="geo.position" content="23.1118;72.5855" />
@@ -41,6 +41,27 @@
 
     <link rel="icon" type="image/png" href="/assets/LOGO/logo_transparent.png" />
     <link rel="apple-touch-icon" href="/assets/LOGO/logo_transparent.png" />
+
+    <!-- Zero-Flicker Theme Boot Script (runs before CSS/React paint) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('royal-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', '#091124');
+          } else {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Editorial Typography: Playfair Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,8 +119,35 @@
         "areaServed": ["Chandkheda", "Motera", "Sabarmati", "Ahmedabad"]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Parikh Sir",
+        "honorificSuffix": "M.Sc., B.Ed.",
+        "jobTitle": "Founder & Senior Teacher",
+        "description": "Founder and senior Science & Foundation educator mentoring Std. 6th–12th scholars at Royal Institute, Chandkheda & Motera, Ahmedabad since 2000.",
+        "worksFor": {
+          "@type": "EducationalOrganization",
+          "name": "Royal Institute"
+        },
+        "workLocation": [
+          {
+            "@type": "Place",
+            "name": "Orange Mall, Chandkheda, Ahmedabad"
+          },
+          {
+            "@type": "Place",
+            "name": "Urja Complex, Motera, Ahmedabad"
+          }
+        ],
+        "knowsAbout": ["Chemistry", "NEET", "JEE Mains", "GUJCET", "GSEB Science", "Foundation Mathematics & Science"],
+        "telephone": "+919898667790",
+        "image": "/assets/pic.Ch/Sir/Parikh%20Sir.png"
+      }
+    </script>
   </head>
-  <body class="bg-[#FAF9F6] text-[#202633] antialiased selection:bg-[#D6B46A]/30 selection:text-[#101B35]">
+  <body class="antialiased selection:bg-[#D6B46A]/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

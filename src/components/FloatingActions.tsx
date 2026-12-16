@@ -24,17 +24,17 @@ export function FloatingActions({ onBookDemo }: FloatingActionsProps) {
         <a
           href={PARIKH_CONTACT.phoneHref}
           aria-label="Call Parikh Sir"
-          className="inline-flex items-center gap-2 rounded-full bg-[#101B35] text-white border border-[#D6B46A]/50 px-4 py-2.5 shadow-[0_10px_28px_rgba(16,27,53,0.3)] hover:bg-[#244B91] transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-[#101B35] dark:bg-[#16264B] text-white border border-[#D6B46A]/55 px-4 py-2.5 shadow-[0_10px_28px_rgba(16,27,53,0.35)] hover:bg-[#244B91] transition-colors"
         >
           <Phone className="w-4 h-4 text-[#D6B46A]" />
           <span className="text-xs font-semibold">{PARIKH_CONTACT.phoneDisplay}</span>
         </a>
       </div>
 
-      {/* Mobile Compact Bottom Bar (Does Not Obstruct Content) */}
+      {/* Mobile Compact Bottom Bar */}
       <nav
         aria-label="Mobile Quick Contact Actions"
-        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#101B35]/95 backdrop-blur-lg border border-[#D6B46A]/35 shadow-[0_12px_35px_rgba(0,0,0,0.35)] p-1.5 grid grid-cols-3 gap-1.5"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#101B35]/95 dark:bg-[#0D1730]/95 backdrop-blur-lg border border-[#D6B46A]/40 shadow-[0_12px_35px_rgba(0,0,0,0.35)] p-1.5 grid grid-cols-3 gap-1.5"
       >
         <a
           href={PARIKH_CONTACT.phoneHref}

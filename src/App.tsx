@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
-import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+import { MotionConfig, LayoutGroup, motion, useScroll, useSpring } from 'framer-motion';
+import { ThemeProvider } from './context/ThemeContext';
+import { CustomCursor } from './components/CustomCursor';
 import { SplashIntro } from './components/SplashIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -17,10 +19,21 @@ import { AdmissionModal } from './components/AdmissionModal';
 import { LightboxModal } from './components/LightboxModal';
 import { FloatingActions } from './components/FloatingActions';
 
-export function App() {
+const preloadSirProfileModal = () => import('./components/SirProfileModal');
+const LazySirProfileModal = lazy(preloadSirProfileModal);
+
+function RoyalInstituteApp() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<'demo' | 'admission'>('demo');
   const [modalStream, setModalStream] = useState<'science' | 'foundation' | ''>('');
+
+  const [profileLoaded, setProfileLoaded] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#sir-profile'
+  );
+  const [profileOpen, setProfileOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#sir-profile'
+  );
+  const profileTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const [lightboxSlides, setLightboxSlides] = useState<LightboxSlide[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -33,7 +46,6 @@ export function App() {
     restDelta: 0.001,
   });
 
-  // Support deep links like /results, /gallery, /about, or ?enroll=true
   useEffect(() => {
     const path = window.location.pathname.toLowerCase();
     const params = new URLSearchParams(window.location.search);
@@ -58,6 +70,39 @@ export function App() {
     }
   }, []);
 
+  useEffect(() => {
+    const syncHash = () => {
+      const hasHash = window.location.hash === '#sir-profile';
+      if (hasHash) setProfileLoaded(true);
+      setProfileOpen(hasHash);
+    };
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
+  }, []);
+
+  const openProfile = useCallback(() => {
+    setProfileLoaded(true);
+    setProfileOpen(true);
+    if (window.location.hash !== '#sir-profile') {
+      window.history.pushState({ sirProfile: true }, '', '#sir-profile');
+    }
+  }, []);
+
+  const closeProfile = useCallback(() => {
+    setProfileOpen(false);
+    if (window.location.hash === '#sir-profile') {
+      if (window.history.state?.sirProfile) {
+        window.history.back();
+      } else {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+  }, []);
+
   const openDemoModal = (stream: 'science' | 'foundation' | '' = '') => {
     setModalMode('demo');
     setModalStream(stream);
@@ -72,7 +117,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FAF9F6] text-[#202633]">
+      <div className="theme-surface relative min-h-screen bg-[#FAF9F6] dark:bg-[#091124] text-[#202633] dark:text-[#E4E7F0]">
+        <CustomCursor />
+
         {/* Top Scroll Progress Indicator */}
         <motion.div
           style={{ scaleX: smoothProgress, transformOrigin: '0%' }}
@@ -83,19 +130,41 @@ export function App() {
         <SplashIntro />
         <Navbar onBookDemo={() => openDemoModal('')} />
 
-        <main>
-          <HeroSection onBookDemo={() => openDemoModal('')} />
-          <AcademicLegacy onBookDemo={() => openDemoModal('')} />
-          <AcademicPrograms onSelectProgramDemo={(prog) => openDemoModal(prog)} />
-          <WhyParikhSir />
-          <TeachingMethodology />
-          <ResultsShowcase onOpenLightbox={openLightbox} />
-          <GalleryMasonry onOpenLightbox={openLightbox} />
-          <BranchLocations />
-          <TrustTestimonials />
-          <FaqSection />
-          <AdmissionAndFinalCta onBookDemo={() => openDemoModal('')} />
-        </main>
+        <LayoutGroup>
+          <main>
+            <HeroSection
+              onBookDemo={() => openDemoModal('')}
+              onOpenProfile={openProfile}
+              onPreloadProfile={() => {
+                setProfileLoaded(true);
+                void preloadSirProfileModal();
+              }}
+              isProfileOpen={profileOpen}
+              profileTriggerRef={profileTriggerRef}
+            />
+            <AcademicLegacy onBookDemo={() => openDemoModal('')} />
+            <AcademicPrograms onSelectProgramDemo={(prog) => openDemoModal(prog)} />
+            <WhyParikhSir />
+            <ResultsShowcase onOpenLightbox={openLightbox} />
+            <TeachingMethodology />
+            <GalleryMasonry onOpenLightbox={openLightbox} />
+            <BranchLocations />
+            <TrustTestimonials />
+            <FaqSection />
+            <AdmissionAndFinalCta onBookDemo={() => openDemoModal('')} />
+          </main>
+
+          {profileLoaded && (
+            <Suspense fallback={null}>
+              <LazySirProfileModal
+                isOpen={profileOpen}
+                onClose={closeProfile}
+                onBookDemo={() => openDemoModal('')}
+                returnFocusRef={profileTriggerRef}
+              />
+            </Suspense>
+          )}
+        </LayoutGroup>
 
         <FloatingActions onBookDemo={() => openDemoModal('')} />
 
@@ -115,6 +184,14 @@ export function App() {
         />
       </div>
     </MotionConfig>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <RoyalInstituteApp />
+    </ThemeProvider>
   );
 }
 

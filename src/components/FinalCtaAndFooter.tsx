@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Phone, MessageCircle, Sparkles, MapPin } from 'lucide-react';
+import { Phone, MessageCircle, Sparkles, MapPin, ArrowUp } from 'lucide-react';
 import { AdmissionForm } from './AdmissionForm';
 import {
   BRANCH_LOCATIONS,
@@ -7,6 +7,7 @@ import {
   WHATSAPP_MESSAGES,
   buildWhatsAppUrl,
 } from '../data/instituteData';
+import { EASE_EDITORIAL, sectionHeaderVariants } from '../motion/variants';
 
 interface FinalCtaAndContactProps {
   onBookDemo: () => void;
@@ -16,41 +17,43 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
   return (
     <>
       {/* Embedded Admission Enquiry Section */}
-      <section id="contact" className="relative py-20 sm:py-28 bg-[#FAF9F6] text-[#202633] scroll-mt-20">
+      <section
+        id="contact"
+        className="theme-surface relative py-20 sm:py-28 bg-[#F7F4EC] dark:bg-[#091124] text-[#202633] dark:text-[#E4E7F0] border-t border-[#101B35]/10 dark:border-white/10 scroll-mt-20"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Info */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              variants={sectionHeaderVariants}
+              initial="hidden"
+              whileInView="visible"
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.7 }}
               className="lg:col-span-5 space-y-6"
             >
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#244B91]">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.22em] text-[#244B91] dark:text-[#D6B46A]">
                 Admissions &amp; Free Demo
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#101B35] leading-tight">
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#101B35] dark:text-[#FAF9F6] leading-tight">
                 Speak Directly With Parikh Sir
               </h2>
-              <p className="text-base text-[#202633]/80 leading-relaxed">
+              <p className="text-base text-[#202633]/80 dark:text-white/75 leading-relaxed">
                 Submit your student details to schedule 2 Free Demo Classes or inquire about batch
                 timings at Orange Mall (Chandkheda) and Urja Complex (Motera).
               </p>
 
-              <div className="rounded-2xl bg-white border border-[#101B35]/10 p-5 space-y-4 shadow-xs">
+              <div className="theme-surface rounded-2xl bg-white dark:bg-[#121F3D] border border-[#101B35]/10 dark:border-white/10 p-5 space-y-4 shadow-xs">
                 <div className="flex items-center gap-3.5">
                   <img
                     src="/assets/pic.Ch/Sir/Parikh Sir.png"
                     alt="Parikh Sir"
-                    className="h-14 w-14 rounded-xl object-cover object-top border border-[#D6B46A]/50"
+                    className="h-14 w-14 rounded-xl object-cover object-top border border-[#D6B46A]/55"
                     loading="lazy"
                   />
                   <div>
-                    <div className="font-serif-display text-lg font-semibold text-[#101B35]">
+                    <div className="font-serif-display text-lg font-semibold text-[#101B35] dark:text-white">
                       Parikh Sir ({PARIKH_CONTACT.credentials})
                     </div>
-                    <div className="text-xs font-medium text-[#244B91]">
+                    <div className="text-xs font-medium text-[#244B91] dark:text-[#D6B46A]">
                       Founder &amp; Senior Teacher • Since 2000
                     </div>
                   </div>
@@ -59,9 +62,9 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                   <a
                     href={PARIKH_CONTACT.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF9F6] border border-[#101B35]/15 px-4 py-3 text-sm font-semibold text-[#101B35] hover:border-[#244B91] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF9F6] dark:bg-white/6 border border-[#101B35]/15 dark:border-white/15 px-4 py-3 text-sm font-semibold text-[#101B35] dark:text-white hover:border-[#244B91] dark:hover:border-[#D6B46A] transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#244B91]" />
+                    <Phone className="w-4 h-4 text-[#244B91] dark:text-[#D6B46A]" />
                     <span>{PARIKH_CONTACT.phoneDisplay}</span>
                   </a>
                   <a
@@ -77,19 +80,18 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
               </div>
             </motion.div>
 
-            {/* Right Embedded Form */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.1 }}
-              className="lg:col-span-7 rounded-3xl bg-white border border-[#101B35]/10 p-6 sm:p-9 shadow-[0_20px_55px_rgba(16,27,53,0.08)]"
+              transition={{ duration: 0.72, delay: 0.08, ease: EASE_EDITORIAL }}
+              className="theme-surface lg:col-span-7 rounded-3xl bg-white dark:bg-[#121F3D] border border-[#101B35]/10 dark:border-white/10 p-6 sm:p-9 shadow-[0_20px_55px_rgba(16,27,53,0.08)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.4)]"
             >
               <div className="mb-6">
-                <h3 className="font-serif-display text-2xl font-semibold text-[#101B35]">
+                <h3 className="font-serif-display text-2xl font-semibold text-[#101B35] dark:text-white">
                   Admission &amp; Demo Enquiry Form
                 </h3>
-                <p className="text-xs sm:text-sm text-[#202633]/75 mt-1">
+                <p className="text-xs sm:text-sm text-[#202633]/75 dark:text-white/70 mt-1">
                   All enquiries go straight to Parikh Sir’s verified WhatsApp (
                   {PARIKH_CONTACT.phoneDisplay}).
                 </p>
@@ -101,9 +103,9 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
       </section>
 
       {/* Final Cinematic Conversion Section */}
-      <section className="relative py-24 sm:py-32 bg-[#101B35] text-white overflow-hidden">
+      <section className="relative py-24 sm:py-32 bg-[#101B35] dark:bg-[#070E1F] text-white overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-[#244B91]/45 blur-[130px]" />
+          <div className="animate-ambient-drift absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-[#244B91]/45 blur-[130px]" />
           <div className="absolute -bottom-28 right-1/4 h-80 w-80 rounded-full bg-[#D6B46A]/20 blur-[130px]" />
         </div>
 
@@ -112,7 +114,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, ease: EASE_EDITORIAL }}
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[#D6B46A]/45 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B46A] mb-6">
               Admissions Open • English &amp; Gujarati Medium
@@ -130,7 +132,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
               <button
                 type="button"
                 onClick={onBookDemo}
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#D6B46A] to-[#C29B48] px-8 py-4 text-sm sm:text-base font-bold text-[#101B35] shadow-[0_14px_40px_rgba(214,180,106,0.4)] hover:brightness-105 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#D6B46A] to-[#C29B48] px-8 py-4 text-sm sm:text-base font-bold text-[#101B35] shadow-[0_14px_40px_rgba(214,180,106,0.4)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Book 2 Free Demo Classes</span>
@@ -140,7 +142,7 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
                 href={buildWhatsAppUrl(PARIKH_CONTACT.whatsappRaw, WHATSAPP_MESSAGES.general)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/8 px-8 py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/15 hover:border-[#D6B46A]/60 transition-all"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-white/8 px-8 py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/15 hover:border-[#D6B46A]/65 transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-[#D6B46A]" />
                 <span>Contact Parikh Sir</span>
@@ -151,10 +153,9 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
       </section>
 
       {/* Premium Footer */}
-      <footer className="bg-[#0B1328] text-white/80 border-t border-white/10 pt-16 pb-24 sm:pb-12">
+      <footer className="bg-[#091124] dark:bg-[#050A17] text-white/80 border-t border-white/10 pt-16 pb-24 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="h-11 w-11 rounded-xl bg-white p-1">
@@ -199,7 +200,6 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
               </div>
             </div>
 
-            {/* Navigation */}
             <div className="lg:col-span-2 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D6B46A]">
                 Explore
@@ -225,7 +225,6 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
               </ul>
             </div>
 
-            {/* Programs */}
             <div className="lg:col-span-3 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D6B46A]">
                 Academic Programs
@@ -238,7 +237,6 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
               </ul>
             </div>
 
-            {/* Campuses & Contact */}
             <div className="lg:col-span-3 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D6B46A]">
                 Campuses &amp; Contact
@@ -272,9 +270,27 @@ export function AdmissionAndFinalCta({ onBookDemo }: FinalCtaAndContactProps) {
             </div>
           </div>
 
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
             <p>© 2000–2026 Royal Institute • Parikh Sir. All rights reserved.</p>
-            <p>Chandkheda &amp; Motera, Ahmedabad, Gujarat</p>
+            <div className="flex items-center gap-4">
+              <span>Chandkheda &amp; Motera, Ahmedabad, Gujarat</span>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-[#F5D77A] hover:bg-[#D4AF37] hover:text-[#101B35] transition-colors cursor-pointer"
+                aria-label="Back to top"
+              >
+                <span>Back to Top</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="mt-8 pt-4 border-t border-white/6 text-center font-serif-display text-[clamp(2rem,7.5vw,5.8rem)] font-bold tracking-[0.12em] leading-none bg-gradient-to-b from-white/[0.12] via-[#D4AF37]/[0.08] to-transparent bg-clip-text text-transparent select-none"
+          >
+            ROYAL INSTITUTE
           </div>
         </div>
       </footer>

@@ -55,7 +55,7 @@ export function AdmissionForm({
   useEffect(() => {
     if (initialStream === 'science') {
       setStream(STREAM_OPTIONS[0]);
-      if (!standard || !standard.includes('11th') && !standard.includes('12th')) {
+      if (!standard || (!standard.includes('11th') && !standard.includes('12th'))) {
         setStandard('Std. 11th Science');
       }
     } else if (initialStream === 'foundation') {
@@ -127,25 +127,22 @@ export function AdmissionForm({
     setTimeout(() => {
       setSubmitting(false);
       setSubmittedUrl(waUrl);
-      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) {
-        // Popup blocked fallback: user still gets a direct button in success state
-      }
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       onSuccess?.();
     }, 350);
   };
 
   if (submittedUrl) {
     return (
-      <div className="rounded-2xl bg-[#15803D]/10 border border-[#15803D]/30 p-6 text-center space-y-4">
+      <div className="rounded-2xl bg-[#15803D]/12 border border-[#15803D]/35 p-6 text-center space-y-4">
         <div className="mx-auto h-12 w-12 rounded-full bg-[#15803D] text-white flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <div>
-          <h4 className="font-serif-display text-xl font-semibold text-[#101B35]">
+          <h4 className="font-serif-display text-xl font-semibold text-[#101B35] dark:text-white">
             Enquiry Ready for Parikh Sir
           </h4>
-          <p className="text-sm text-[#202633]/80 mt-1">
+          <p className="text-sm text-[#202633]/80 dark:text-white/80 mt-1">
             Your formatted {mode === 'demo' ? '2 Free Demo Classes' : 'Admission'} request has been
             prepared for WhatsApp ({PARIKH_CONTACT.phoneDisplay}).
           </p>
@@ -169,7 +166,7 @@ export function AdmissionForm({
               setMobile('');
               setEmail('');
             }}
-            className="rounded-xl border border-[#101B35]/20 px-4 py-3 text-sm font-semibold text-[#101B35] hover:bg-[#101B35]/5 transition-colors cursor-pointer"
+            className="rounded-xl border border-[#101B35]/20 dark:border-white/20 px-4 py-3 text-sm font-semibold text-[#101B35] dark:text-white hover:bg-[#101B35]/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
             Submit Another Enquiry
           </button>
@@ -178,14 +175,16 @@ export function AdmissionForm({
     );
   }
 
+  const labelClass =
+    'block text-xs font-semibold text-[#101B35] dark:text-[#FAF9F6]/90 mb-1.5';
   const inputBase =
-    'w-full rounded-xl border bg-[#FAF9F6] px-4 py-3 text-sm text-[#101B35] placeholder:text-[#202633]/45 focus:bg-white focus:outline-none transition-colors';
+    'w-full rounded-xl border bg-[#FAF9F6] dark:bg-[#091124] px-4 py-3 text-sm text-[#101B35] dark:text-white placeholder:text-[#202633]/45 dark:placeholder:text-white/40 focus:bg-white dark:focus:bg-[#0D1730] focus:outline-none focus:ring-2 focus:ring-[#D6B46A]/45 transition-all';
 
   return (
     <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-3.5' : 'space-y-4'}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label htmlFor={`student-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`student-${compact ? 'm' : 's'}`} className={labelClass}>
             Student Name *
           </label>
           <input
@@ -198,11 +197,13 @@ export function AdmissionForm({
             }}
             placeholder="e.g., Aarav Patel"
             className={`${inputBase} ${
-              errors.studentName ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.studentName
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           />
           {errors.studentName && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.studentName}</span>
             </p>
@@ -210,7 +211,7 @@ export function AdmissionForm({
         </div>
 
         <div>
-          <label htmlFor={`guardian-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`guardian-${compact ? 'm' : 's'}`} className={labelClass}>
             Father’s / Guardian’s Name *
           </label>
           <input
@@ -223,11 +224,13 @@ export function AdmissionForm({
             }}
             placeholder="e.g., Rameshbhai Patel"
             className={`${inputBase} ${
-              errors.guardianName ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.guardianName
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           />
           {errors.guardianName && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.guardianName}</span>
             </p>
@@ -237,7 +240,7 @@ export function AdmissionForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label htmlFor={`mobile-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`mobile-${compact ? 'm' : 's'}`} className={labelClass}>
             WhatsApp Mobile Number *
           </label>
           <input
@@ -252,11 +255,13 @@ export function AdmissionForm({
             }}
             placeholder="10-digit mobile number"
             className={`${inputBase} ${
-              errors.mobile ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.mobile
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           />
           {errors.mobile && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.mobile}</span>
             </p>
@@ -264,7 +269,7 @@ export function AdmissionForm({
         </div>
 
         <div>
-          <label htmlFor={`standard-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`standard-${compact ? 'm' : 's'}`} className={labelClass}>
             Standard *
           </label>
           <select
@@ -278,10 +283,14 @@ export function AdmissionForm({
               } else if (val) {
                 setStream(STREAM_OPTIONS[1]);
               }
-              if (errors.standard) setErrors((prev) => ({ ...prev, standard: undefined, stream: undefined }));
+              if (errors.standard) {
+                setErrors((prev) => ({ ...prev, standard: undefined, stream: undefined }));
+              }
             }}
             className={`${inputBase} ${
-              errors.standard ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.standard
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           >
             <option value="">Select Standard</option>
@@ -292,7 +301,7 @@ export function AdmissionForm({
             ))}
           </select>
           {errors.standard && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.standard}</span>
             </p>
@@ -302,7 +311,7 @@ export function AdmissionForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label htmlFor={`stream-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`stream-${compact ? 'm' : 's'}`} className={labelClass}>
             Stream / Program *
           </label>
           <select
@@ -313,7 +322,9 @@ export function AdmissionForm({
               if (errors.stream) setErrors((prev) => ({ ...prev, stream: undefined }));
             }}
             className={`${inputBase} ${
-              errors.stream ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.stream
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           >
             <option value="">Select Program / Stream</option>
@@ -324,7 +335,7 @@ export function AdmissionForm({
             ))}
           </select>
           {errors.stream && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.stream}</span>
             </p>
@@ -332,7 +343,7 @@ export function AdmissionForm({
         </div>
 
         <div>
-          <label htmlFor={`medium-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+          <label htmlFor={`medium-${compact ? 'm' : 's'}`} className={labelClass}>
             School Medium *
           </label>
           <select
@@ -343,7 +354,9 @@ export function AdmissionForm({
               if (errors.medium) setErrors((prev) => ({ ...prev, medium: undefined }));
             }}
             className={`${inputBase} ${
-              errors.medium ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+              errors.medium
+                ? 'border-red-500'
+                : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
             }`}
           >
             <option value="">Select Medium</option>
@@ -351,7 +364,7 @@ export function AdmissionForm({
             <option value="Gujarati Medium">Gujarati Medium</option>
           </select>
           {errors.medium && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errors.medium}</span>
             </p>
@@ -360,7 +373,7 @@ export function AdmissionForm({
       </div>
 
       <div>
-        <label htmlFor={`email-${compact ? 'm' : 's'}`} className="block text-xs font-semibold text-[#101B35] mb-1">
+        <label htmlFor={`email-${compact ? 'm' : 's'}`} className={labelClass}>
           Email Address (Optional)
         </label>
         <input
@@ -373,11 +386,13 @@ export function AdmissionForm({
           }}
           placeholder="parent@example.com"
           className={`${inputBase} ${
-            errors.email ? 'border-red-500' : 'border-[#101B35]/15 focus:border-[#244B91]'
+            errors.email
+              ? 'border-red-500'
+              : 'border-[#101B35]/15 dark:border-white/15 focus:border-[#244B91] dark:focus:border-[#D6B46A]'
           }`}
         />
         {errors.email && (
-          <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+          <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
             <AlertCircle className="w-3.5 h-3.5" />
             <span>{errors.email}</span>
           </p>
@@ -387,7 +402,7 @@ export function AdmissionForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#101B35] to-[#244B91] text-white px-6 py-4 text-sm sm:text-base font-semibold shadow-lg hover:brightness-110 disabled:opacity-70 transition-all cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#101B35] to-[#244B91] dark:from-[#D6B46A] dark:to-[#C29B48] text-white dark:text-[#101B35] px-6 py-4 text-sm sm:text-base font-bold shadow-lg hover:brightness-110 disabled:opacity-70 transition-all cursor-pointer"
       >
         {submitting ? (
           <>
@@ -396,7 +411,7 @@ export function AdmissionForm({
           </>
         ) : (
           <>
-            <Send className="w-4 h-4 text-[#D6B46A]" />
+            <Send className="w-4 h-4 text-[#D6B46A] dark:text-[#101B35]" />
             <span>
               {mode === 'demo'
                 ? 'Book 2 Free Demo Classes on WhatsApp'
